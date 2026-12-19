@@ -241,7 +241,7 @@ section.band { max-width: var(--col); margin: 0 auto; padding: 96px 24px 24px; }
 .fn-bars b { font: 500 13.5px/1.2 var(--serif); }
 .fn-bars .fn-pick { flex: 0 0 auto; height: auto; padding: 0 0 0 8px; background: none; clip-path: none; }
 .fn-pick strong { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 16px/1.2 var(--serif); white-space: nowrap; }
-.fn-line { margin-top: 8px; font-size: 13px; color: var(--mute); text-align: right; animation: rise 420ms var(--ease) 360ms both; }
+.fn-line { margin-top: 8px; font-size: 13px; color: var(--mute); text-align: left; animation: rise 420ms var(--ease) 360ms both; }
 .fn-line b { color: var(--ink); font-weight: 600; }
 .fn-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
 .fn-why li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-content: start; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; animation: rise 420ms var(--ease) both; animation-delay: calc(400ms + var(--k) * 60ms); }
@@ -254,7 +254,7 @@ section.band { max-width: var(--col); margin: 0 auto; padding: 96px 24px 24px; }
   .fn-bars li:first-child { clip-path: none; padding-left: 14px; }
   .pj.has-deck .pj-body { grid-template-columns: 1fr; }
   .fn-bars .fn-pick { padding: 4px 0 0; text-align: center; }
-  .fn-line { text-align: center; }
+  .fn-line { text-align: left; }
   .fn-why { grid-template-columns: 1fr; }
 }
 button:disabled { cursor: default; }
@@ -282,8 +282,14 @@ button:disabled { cursor: default; }
   .pj.has-sky .pj-body { grid-template-columns: 1fr; }
   .sky { position: static; order: -1; max-width: 360px; }
 }
-.pj-list { margin: 6px 0 8px; padding-left: 16px; list-style: disc; }
-.pj-flow .pj-list li:nth-child(n), .pj-flow .pj-list li:hover { display: list-item; margin: 2px 0; padding: 0; background: none; box-shadow: none; rotate: none; animation: none; }
+/* Lines: sections as a short ruled list (label left, text right) instead of sticky notes. */
+.pj-flow.pj-lines ol { display: block; padding: 0; }
+.pj-flow.pj-lines li, .pj-flow.pj-lines li:nth-child(n), .pj-flow.pj-lines li:hover { display: grid; grid-template-columns: 130px 1fr; column-gap: 18px; padding: 14px 0; background: none; box-shadow: none; rotate: none; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; }
+.pj-flow.pj-lines li:first-child { border-top: 0; padding-top: 2px; }
+.pj-flow.pj-lines h5 { margin: 3px 0 0; color: var(--stamp); }
+.pj-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 2px; vertical-align: 1px; }
+.pj-chips i { font: 600 11.5px/1 var(--sans); font-style: normal; padding: 4px 8px; border-radius: 999px; background: #DCEFE6; color: #1F6F5B; }
+@media (max-width: 640px) { .pj-flow.pj-lines li, .pj-flow.pj-lines li:nth-child(n) { grid-template-columns: 1fr; row-gap: 4px; } }
 
 /* Deck viewer */
 .deck { width: min(1040px, calc(100vw - 24px)); padding: 0; border: 0; border-radius: 6px; background: var(--ink); color: #fff; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); }

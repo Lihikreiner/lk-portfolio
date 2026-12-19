@@ -181,7 +181,7 @@ window.CONTENT = {
       },
       /* mark: "yes" = a reason for the pick, "ask" = an open question. */
       reasons: [
-        { mark: "yes", label: "The founder", text: "David Sosna co-founded Actimize (sold to NICE for ~$280M) and built Personetics to 130+ banks. He knows how to sell to a conservative industry." },
+        { mark: "yes", label: "The founder", text: "David Sosna co-founded Actimize (sold to NICE for ~$280M) and built Personetics to 130+ banks. He knows how to sell to a conservative industry, and has the relevant bank connections." },
         { mark: "yes", label: "The traction", text: "Republic Bank of Chicago expanded after its pilot, and First Interstate ($21.4B in deposits) rolled it out." },
         { mark: "yes", label: "Why now", text: "Community banks are losing small-business clients to fintechs, and banks are moving AI from pilots into production. Regulation in the US and Europe is changing too, so there is room for it now." },
         { mark: "ask", label: "The open question", text: "The $10M seed was 20 months ago, with no Series A yet. Is the round close, or are sales slow? That's the first thing I'd ask." },
@@ -193,12 +193,14 @@ window.CONTENT = {
       line: "Who I know, and through whom I can reach whom.",
       /* visual: "constellation" embeds assets/network/constellation.html (an anonymised view: roles, no names). */
       visual: "constellation",
-      caption: "An anonymised view of my network: each star is a sector and each point around it is someone I can reach. Close ties sit near the centre, weaker ones farther out. Hover over a point to see a role. Names stay private.",
+      caption: "An anonymised view of my network. Hover over a point to see a role. Names stay private.",
+      /* layout: "lines" draws sections as a short ruled list instead of sticky notes. */
+      layout: "lines",
       sections: [
-        { label: "Motivation", text: "When I decided to move into venture capital, I realized that the job I wanted would come through people, not job boards. I needed to grow my network on purpose and reach the people inside VC funds. I knew more people than I thought, but I had no clear picture of who they were, how close we were, or who could introduce me to whom. I built this map so that I would never have to guess who to ask first." },
-        { label: "How I built it", text: "I started by setting clear rules for what closeness means:<ul class=\"pj-list\"><li><b>Close:</b> family, close friends and people I work with every day.</li><li><b>Direct:</b> people I know personally and can call or message directly.</li><li><b>Weak ties:</b> people I'm connected to on social networks but don't really know.</li><li><b>Second degree:</b> people I can reach through one of my contacts.</li></ul>Each tie gets a warmth score. Each person also gets a score for how much pull they have inside their organization: a partner opens more doors than an analyst." },
-        { label: "Where the data comes from", text: "The map draws on two sources. The first is the connections I wrote down by hand: who's family, who I met over coffee, who passed me on to a colleague after a follow-up chat. The second is a mapping of my social networks. I matched my LinkedIn and Facebook connections, including names written in Hebrew and in English, so that I could tell which online connections are real relationships." },
-        { label: "How I use it", text: "I type in the name of a fund, a company or a person. The map returns a ranked list of the people best placed to introduce me: the ones most likely to know the target, and with the warmest tie to me. Behind it, a path-finding algorithm combines the warmth and pull scores to find the strongest route, whether it's one step or through a friend of a friend. Each result shows who to ask and how I know them, so I can turn the answer into a warm intro.<br><br>The map is never finished. Every time I meet someone at an event, a meetup or a conference, I add them with the context of how we met, and their tie moves up from a LinkedIn connection to a real one." },
+        { label: "Motivation", text: "When I began my path into venture capital, I realized that the role I wanted would come through people, not job boards. I knew more people than I thought, but I had no clear picture of who they were, how close we were, or who could introduce me to whom." },
+        { label: "How I built it", text: "I sorted every tie by closeness: <span class=\"pj-chips\"><i>Close</i><i>Direct</i><i>Weak</i><i>Second degree</i></span> Each tie gets a warmth score, and each person a score for their pull inside their organization." },
+        { label: "The data", text: "Connections I recorded manually (coffee meetings, follow-ups and introductions), cross-referenced with my social media connections." },
+        { label: "How I use it", text: "I search for a fund, a company or a person. A path-finding algorithm weighs how warm each tie is and how much pull each person has, and shows me who to ask for an introduction and how I know them. Every new connection I make, at a meetup or a conference, I add to the graph myself." },
       ],
     },
   ],

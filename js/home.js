@@ -195,7 +195,7 @@
       /* sections: free headings, numbered (like Guy's project pages); otherwise the four fixed parts. */
       const isSky = p.visual === "constellation";
       const story = p.funnel ? funnelWhy(p) : p.sections
-        ? '<div class="pj-flow"><ol>' + p.sections.map((s, k) =>
+        ? '<div class="pj-flow' + (p.layout === "lines" ? " pj-lines" : "") + '"><ol>' + p.sections.map((s, k) =>
             "<li><h5>" + fmt(s.label) + "</h5><p>" + fmt(s.text) + "</p></li>"
           ).join("") + "</ol>" + (p.bottom ? '<p class="pj-bottom"><b>Bottom line</b>' + fmt(p.bottom) + "</p>" : "") + "</div>"
         : '<ol class="pj-story">' + parts.map((s) =>
