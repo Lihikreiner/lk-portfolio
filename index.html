@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lihi Kreiner · Portfolio</title>
+    <meta name="description" content="Lihi Kreiner. Four years of data and credit decisions at a B2B fintech, now moving into early-stage investing." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F6F3EC" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317352C'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23F6F3EC' text-anchor='middle'%3ELK%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home.css?v=20261220net3" />
+  </head>
+  <body>
+    <a class="skip" href="#path">Skip to content</a>
+
+    <header class="stage" id="top" data-nav="Intro">
+      <div class="top">
+        <div class="keys" aria-label="Keyboard shortcuts"><kbd>J</kbd><kbd>K</kbd><span>next / previous section</span></div>
+      </div>
+      <div class="stage-inner">
+        <div class="intro">
+          <p class="eyebrow">Portfolio</p>
+          <h1 class="id-name">Lihi Kreiner</h1>
+          <p class="id-hello">
+            I've spent four years at a B2B fintech using data to help decide <mark>which businesses to trust</mark>. I'd like to spend the next years doing that for <mark class="b">founders, a lot earlier</mark>.
+          </p>
+          <div class="id-foot">
+            <ul class="id-links">
+              <li><a href="https://www.linkedin.com/in/lihi-kreiner-88a8a322b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="mailto:lihikreiner@gmail.com">Email</a></li>
+            </ul>
+            <a class="cv-sticker" href="assets/Lihi_Kreiner_CV.pdf"><b>CV</b><span>Download ↓</span></a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <figure class="portrait" id="portrait">
+            <div class="portrait-ph"><span>LK</span><small>images/lihi.jpg</small></div>
+          </figure>
+          <p class="id-role">Tel Aviv</p>
+        </div>
+      </div>
+      <p class="stage-cue"><a href="#path">Scroll <span aria-hidden="true">↓</span></a></p>
+    </header>
+
+    <main class="sheet-wrap">
+      <section class="band" id="path" data-nav="Path">
+        <div class="head reveal"><h2>My path to investing</h2><p>Timeline</p></div>
+        <div class="body">
+          <div class="tl-scroll"><div class="branch" id="br">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="p-trunk" d="M2,50 L27,50" />
+              <path class="p-sub" d="M18,50 L18,76" />
+              <path class="p-edu" d="M27,50 C32,50 30,20 35,20 L98,20" />
+              <path class="p-work" d="M27,50 C32,50 30,80 35,80 L98,80" />
+            </svg>
+            <span class="lane-cap k-study" style="left:35.5%;top:calc(20% + 12px)">Education</span>
+            <span class="lane-cap k-work" style="left:35.5%;top:calc(80% - 24px)">Work experience</span>
+          </div></div>
+          <p class="tl-legend"><span class="k-study"><i></i>Education</span><span class="k-work"><i></i>Work</span><span class="k-community"><i></i>Community</span><span class="k-service"><i></i>Service</span></p>
+          <div class="tl-card" id="br-card" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band" id="thinking" data-nav="Beliefs">
+        <div class="head reveal"><h2>How I look at founders and companies</h2><p>Beliefs &amp; projects</p></div>
+        <div class="body">
+          <div class="worlds reveal" id="worlds"></div>
+          <div class="b-tiles reveal" id="beliefs" role="group" aria-label="Five things I look at"></div>
+          <div class="b-card" id="b-card" aria-live="polite"></div>
+
+          <p class="sub-head">Projects<span>from the market to the founder · pick one to open it</span></p>
+          <div class="hexes reveal" id="hexes" role="group" aria-label="Projects"></div>
+
+          <dialog class="proj" id="proj">
+            <button type="button" class="proj-x" id="proj-x" aria-label="Close">×</button>
+            <div id="proj-body"></div>
+          </dialog>
+
+          <dialog class="skybox" id="sky" aria-label="Network map">
+            <button type="button" class="proj-x" id="sky-x" aria-label="Close map">×</button>
+            <iframe id="sky-frame" title="Constellation of my network"></iframe>
+          </dialog>
+
+          <dialog class="deck" id="deck" aria-label="Deck">
+            <header><h3 id="deck-title"></h3><span id="deck-n"></span><button type="button" class="proj-x" id="deck-x" aria-label="Close deck">×</button></header>
+            <div class="deck-stage">
+              <button type="button" class="deck-arrow" id="deck-prev" aria-label="Previous slide">‹</button>
+              <img id="deck-img" alt="Slide" draggable="false" />
+              <button type="button" class="deck-arrow" id="deck-next" aria-label="Next slide">›</button>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="band" id="outside" data-nav="Outside">
+        <div class="head reveal"><h2>Outside of work</h2><p>Hobbies</p></div>
+        <div class="body">
+          <p class="hob-intro reveal" id="hobbies-intro"></p>
+          <ul class="hobbies reveal" id="hobbies"></ul>
+
+          <dialog class="lightbox" id="lightbox" aria-label="Photo">
+            <button type="button" class="proj-x" id="lb-x" aria-label="Close">×</button>
+            <img id="lb-img" alt="" />
+            <p id="lb-cap"></p>
+          </dialog>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact" data-nav="Contact">
+      <h2>Coffee?</h2>
+      <a class="mail" href="mailto:lihikreiner@gmail.com">lihikreiner@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/lihi-kreiner-88a8a322b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="assets/Lihi_Kreiner_CV.pdf">CV (PDF) ↓</a></li>
+      </ul>
+    </footer>
+
+    <nav class="dots" id="dots" aria-label="Sections"></nav>
+
+    <script src="js/content.js?v=20261220net3"></script>
+    <script src="js/home.js?v=20261220net3"></script>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My network, as a night sky</title>
+<meta name="claude:search" content="An anonymous constellation of a professional network: each sector is a star with hundreds of points orbiting it, few close ties near the centre and many distant ones outside. Hover a point to see a job title. A night-sky style relationship map with its legend, made for embedding in a portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--sky:#8fd3ff;--ink:#fff;--muted:#a9c3da;--pink:#ff5c8a;--line:rgba(143,211,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(circle at 50% 45%,#12345a 0,var(--bg) 55%,var(--deep) 100%);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;padding:clamp(8px,2vw,16px);overflow-x:clip}
+h1{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:60ch}
+#v{width:100%;aspect-ratio:1;max-height:640px;display:block;margin:0 auto}
+.star:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+#tip{position:fixed;pointer-events:none;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:none;max-width:240px;z-index:2}
+#tip{max-width:280px!important;padding:10px 14px!important}
+#tip strong{font-size:15px}
+#tip em{font-style:normal;color:var(--muted);display:block;font-size:13px}
+#tip ul{margin:8px 0 0;padding-left:16px}
+#tip li{margin:2px 0}
+#tip .met{margin:8px 0 0;color:var(--pink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;color:var(--muted);font-size:14px;margin-top:6px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.star{transition:opacity .25s;cursor:pointer}
+.star:hover{stroke:#fff;stroke-width:2}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.55}}}
+</style>
+</head>
+<body>
+<svg id="v" role="img" aria-label="Constellation of my network: sectors with roles orbiting them"></svg>
+<div class="key"><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="var(--sky)"/></svg>Someone I know</span><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="none" stroke="var(--sky)"/></svg>Someone my contacts know</span><span><svg width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="7" height="7" transform="rotate(45 7.5 7.5)" fill="var(--sky)"/></svg>A founder or CEO</span><span><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#fff" stroke-dasharray="2 2"/><circle cx="10" cy="10" r="4" fill="var(--sky)"/></svg>A tie I grew: coffee, follow-up, conference, meetup</span></div>
+<div id="tip"></div>
+<script>
+{
+// Anonymous: groups and roles only, no names and no counts. p = presence 0–3 (drives size/tint only), f = founders inside.
+const TIERS = [["close","Close"],["direct","Direct"],["weak","Weak ties"],["second","Through my contacts"]];
+const TIE_TEXT = {close:"someone close to me", direct:"someone I know directly", weak:"a weak tie I can message", second:"someone my contacts know"};
+const SECTORS = [
+  {id:"vce", name:"Early-stage VC", vc:1, cells:{
+    close:{p:1, roles:["Partners"]},
+    direct:{p:3, roles:["Principals","VPs","Partners"]},
+    weak:{p:2, roles:["Investment teams","Scouts and angels"]},
+    second:{p:2, f:1, roles:["Partners at a cyber fund","Founders in their portfolios"]}}},
+  {id:"vcg", name:"Growth VC", vc:1, cells:{
+    close:{p:2, roles:["Managing partners","Associates"]},
+    direct:{p:2, roles:["Partners","Principals"]},
+    weak:{p:1, roles:["Scouts at global funds"]},
+    second:{p:2, roles:["Portfolio CEOs","Other growth partners"]}}},
+  {id:"ai", name:"AI & infra", cells:{
+    close:{p:2, f:1, roles:["Researchers at big-tech labs","Big-tech engineers","Growth-stage founders"]},
+    direct:{p:2, f:1, roles:["Seed and pre-seed founders","Serial founders"]},
+    weak:{p:3, roles:["Data scientists","ML and infra engineers","AI executives"]},
+    second:{p:2, roles:["AI infrastructure researchers"]}}},
+  {id:"cyber", name:"Cyber & CISOs", cells:{
+    close:{p:2, roles:["Startup engineers","Founding engineers"]},
+    direct:{p:1, roles:["CISO community leaders"]},
+    weak:{p:3, roles:["Security engineers","Product leads","Cyber executives"]},
+    second:{p:3, f:1, roles:["CISOs at large companies","Cloud-security founders","Cyber-unit alumni"]}}},
+  {id:"fin", name:"Fintech", cells:{
+    close:{p:1, roles:["My fintech team"]},
+    direct:{p:2, f:1, roles:["Early-stage founders","Friends in fintech"]},
+    weak:{p:3, roles:["Engineers","Risk and data people","Executives"]},
+    second:{p:2, f:1, roles:["The Israeli fintech scene","AI-for-finance founders"]}}},
+  {id:"health", name:"Health", cells:{
+    close:{p:0, roles:[]},
+    direct:{p:1, roles:["Friends in health tech"]},
+    weak:{p:2, roles:["Health-AI data scientists","Health executives"]},
+    second:{p:2, f:1, roles:["Biotech veterans","Health founders in a fund pipeline"]}}},
+  {id:"comm", name:"Communities", cells:{
+    close:{p:2, roles:["Close friends","Public-sector executives"]},
+    direct:{p:2, roles:["Venture fellowship peers","Startup community","Consultants"]},
+    weak:{p:2, roles:["University alumni","Students"]},
+    second:{p:2, roles:["Intelligence-unit alumni"]}}},
+  {id:"other", name:"Software & more", cells:{
+    close:{p:0, roles:[]},
+    direct:{p:2, roles:["Friends in software and gaming"]},
+    weak:{p:3, f:1, roles:["Engineers","Go-to-market","Executives","Founders"]},
+    second:{p:0, roles:[]}}}
+];
+// Routes to a target, warmest first. Each step: role, sector, and the tie that reaches it.
+const TARGETS = [
+  {id:"early", name:"Early-stage VC", routes:[
+    [{r:"Partner, early-stage fund", s:"vce", t:"close"}],
+    [{r:"Principals and VPs", s:"vce", t:"direct"}],
+    [{r:"Serial founder", s:"ai", t:"direct"}, {r:"Partner, early-stage cyber fund", s:"vce", t:"second"}]]},
+  {id:"growth", name:"Growth VC", routes:[
+    [{r:"Associate and managing partner", s:"vcg", t:"close"}],
+    [{r:"Partners and principals", s:"vcg", t:"direct"}],
+    [{r:"Scout, global fund", s:"vcg", t:"weak"}]]},
+  {id:"infra", name:"AI infra", routes:[
+    [{r:"Researcher, big-tech lab", s:"ai", t:"close"}, {r:"AI infrastructure researchers", s:"ai", t:"second"}],
+    [{r:"Close friend", s:"comm", t:"close"}, {r:"Growth-stage founder", s:"ai", t:"second"}],
+    [{r:"Seed founders", s:"ai", t:"direct"}]]},
+  {id:"cyber", name:"Cyber", routes:[
+    [{r:"Founding engineer", s:"cyber", t:"close"}, {r:"Cyber-unit alumni", s:"cyber", t:"second"}],
+    [{r:"VP, early-stage fund", s:"vce", t:"direct"}],
+    [{r:"Security engineers", s:"cyber", t:"weak"}]]},
+  {id:"ciso", name:"CISOs", routes:[
+    [{r:"CISO community leader", s:"cyber", t:"direct"}, {r:"CISOs at large companies", s:"cyber", t:"second"}],
+    [{r:"Startup engineer", s:"cyber", t:"close"}, {r:"Cloud-security founders", s:"cyber", t:"second"}]]},
+  {id:"fintech", name:"Fintech", routes:[
+    [{r:"My fintech team", s:"fin", t:"close"}, {r:"The Israeli fintech scene", s:"fin", t:"second"}],
+    [{r:"Associate, growth fund", s:"vcg", t:"close"}],
+    [{r:"Early-stage founders", s:"fin", t:"direct"}]]},
+  {id:"health", name:"Health", routes:[
+    [{r:"Partner, early-stage fund", s:"vce", t:"close"}, {r:"Health founders in a fund pipeline", s:"health", t:"second"}],
+    [{r:"Public-sector executive", s:"comm", t:"close"}, {r:"Biotech veterans", s:"health", t:"second"}]]},
+  {id:"founders", name:"Founders", routes:[
+    [{r:"Close friend", s:"comm", t:"close"}, {r:"Growth-stage founder", s:"ai", t:"second"}],
+    [{r:"Seed and pre-seed founders", s:"ai", t:"direct"}],
+    [{r:"Principal, seed fund", s:"vce", t:"direct"}, {r:"Founders in the portfolio", s:"vce", t:"second"}]]}
+];
+// Titles shown on hover, keyed "sector:role". Real titles from my network, never names.
+const TITLES = {
+  "vce:Partners":["General Partner","Founding Partner","Partner, cyber & infra"],
+  "vce:Principals":["Principal","Investment Principal"],
+  "vce:VPs":["VP, venture fund","Head of Platform"],
+  "vce:Investment teams":["Investor","Analyst","Venture Associate"],
+  "vce:Scouts and angels":["Venture Scout","Angel Investor","Sourcing lead for a global fund"],
+  "vce:Partners at a cyber fund":["Managing Partner, seed cyber fund","Founding Partner"],
+  "vce:Founders in their portfolios":["Seed-stage CEO","Technical co-founder"],
+  "vcg:Managing partners":["Founder & Managing Partner","Managing Partner"],
+  "vcg:Associates":["Associate, growth fund"],
+  "vcg:Partners":["Partner, growth fund"],
+  "vcg:Principals":["Principal, growth fund"],
+  "vcg:Scouts at global funds":["Scout for a top-tier US fund"],
+  "vcg:Portfolio CEOs":["CEO, growth-stage company"],
+  "vcg:Other growth partners":["Partner, peer growth fund"],
+  "ai:Researchers at big-tech labs":["Research Scientist","Research Staff Member, AI lab"],
+  "ai:Big-tech engineers":["Senior Software Engineer","Principal Engineer"],
+  "ai:Growth-stage founders":["Co-founder & CEO","Co-founder & CTO"],
+  "ai:Seed and pre-seed founders":["Co-founder & CEO, AI-native startup","Founder, data platform"],
+  "ai:Serial founders":["Two-time founder","Founder & CTO"],
+  "ai:Data scientists":["Lead Data Scientist","Head of Data Science"],
+  "ai:ML and infra engineers":["ML Engineer","MLOps lead","Infrastructure architect"],
+  "ai:AI executives":["VP AI","Chief Data Officer","Head of ML"],
+  "ai:AI infrastructure researchers":["GPU & inference researcher","Distributed-systems PhD"],
+  "cyber:Startup engineers":["Senior Engineer, cloud security"],
+  "cyber:Founding engineers":["Founding Engineer","First hire, security startup"],
+  "cyber:CISO community leaders":["Founder of a CISO community","Community lead"],
+  "cyber:Security engineers":["Security Researcher","Detection Engineer"],
+  "cyber:Product leads":["Director of Product, security","Group PM"],
+  "cyber:Cyber executives":["VP R&D","CTO, cyber company"],
+  "cyber:CISOs at large companies":["CISO, enterprise","Head of Security"],
+  "cyber:Cloud-security founders":["Co-founder & CEO, cloud security"],
+  "cyber:Cyber-unit alumni":["Elite tech-unit veteran, now in a startup"],
+  "fin:My fintech team":["Head of Data","Engineering Lead","Product Manager"],
+  "fin:Early-stage founders":["Co-founder & CEO, B2B payments","Founder, embedded finance"],
+  "fin:Friends in fintech":["Product Manager","Risk Analyst"],
+  "fin:Engineers":["Backend Engineer","Engineering Manager"],
+  "fin:Risk and data people":["Head of Risk","Credit Data Scientist"],
+  "fin:Executives":["CFO","VP Finance","COO"],
+  "fin:The Israeli fintech scene":["Fintech community organizer","Bank innovation lead"],
+  "fin:AI-for-finance founders":["Founder, AI for finance teams"],
+  "health:Friends in health tech":["Product lead, digital health"],
+  "health:Health-AI data scientists":["Data Scientist, clinical AI"],
+  "health:Health executives":["VP Operations, health system","Medical-innovation lead"],
+  "health:Biotech veterans":["VP Finance, biotech","R&D Director, biotech"],
+  "health:Health founders in a fund pipeline":["Founder in a hospital-backed fund's pipeline"],
+  "comm:Close friends":["Operator in tech","Product lead","Engineering manager"],
+  "comm:Public-sector executives":["VP Finance, city foundation","Municipal innovation lead"],
+  "comm:Venture fellowship peers":["Operator moving into venture","Future VC investor"],
+  "comm:Startup community":["Ecosystem builder","Accelerator mentor"],
+  "comm:Consultants":["Consultant, global strategy firm"],
+  "comm:University alumni":["Math & statistics alum in tech"],
+  "comm:Students":["Graduate student, data science"],
+  "comm:Intelligence-unit alumni":["Elite tech-unit veteran"],
+  "other:Friends in software and gaming":["Game Designer","Software Engineer"],
+  "other:Engineers":["Full-stack Engineer","Tech Lead"],
+  "other:Go-to-market":["Head of Sales","Marketing Director"],
+  "other:Executives":["CEO","VP Product"],
+  "other:Founders":["Founder & CEO"]
+};
+// Ties I grew: a coffee that led to a follow-up, a conference, a meetup. Shown with a halo.
+const GROWN = [
+  {s:"vce", t:"direct", r:"Investor, venture fund", titles:["Investor"], m:"Follow-up intro after a coffee with a growth-fund investor"},
+  {s:"vce", t:"direct", r:"Brand lead at an angel investor's office", titles:["Brand & Media Manager"], m:"Met at a meetup, then kept in touch"},
+  {s:"other", t:"direct", r:"Open-source leader", titles:["Dev & Open Source Leader"], m:"Met at a conference, then kept in touch"},
+  {s:"other", t:"weak", f:1, r:"Founder", titles:["Founder & CEO"], m:"Met at a conference"}
+];
+const svg = document.getElementById("v"), tip = document.getElementById("tip");
+let active = null, hubs = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tierName = t => TIERS.find(x => x[0] === t)[1];
+// Shape of a real network: few close ties, more direct ones, many weak and second-degree.
+const SIZE = {vce:.7, vcg:.45, ai:1, cyber:.85, fin:.8, health:.5, comm:.85, other:1.1};
+const PER_TIER = {close:4, direct:12, weak:34, second:46};
+const BAND = {close:[11, 19], direct:[22, 34], weak:[36, 50], second:[52, 64]};
+const DOT = {close:4.6, direct:3.4, weak:2.4, second:1.9};
+const isFounder = x => /founder|ceo/i.test(x);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let POINTS = [];
+function draw() {
+  const S = svg.clientWidth, c = S / 2, R = S / 2 - Math.max(40, S * .075), k = S / 600;
+  svg.setAttribute("viewBox", `0 0 ${S} ${S}`);
+  const rand = rng(7);
+  let o = "", stars = "";
+  hubs = {}; POINTS = [];
+  SECTORS.forEach((s, n) => {
+    const a = -Math.PI / 2 + n * 2 * Math.PI / SECTORS.length, Rh = R * .68;
+    const x = c + Math.cos(a) * Rh, y = c + Math.sin(a) * Rh, col = s.vc ? "var(--pink)" : "var(--sky)";
+    hubs[s.id] = [x, y];
+    const warmest = TIERS.findIndex(([t]) => s.cells[t].p);
+    o += `<line class="spoke" data-s="${s.id}" x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity=".45" stroke-width="${[3, 2, 1, 1][warmest]}" ${warmest >= 2 ? 'stroke-dasharray="3 4"' : ""}/>`;
+    TIERS.forEach(([t], i) => {
+      const cell = s.cells[t];
+      if (!cell.p) return;
+      const pool = cell.roles.flatMap(r => TITLES[s.id + ":" + r] || [r]);
+      const n = Math.max(t === "close" ? 1 : 2, Math.round(PER_TIER[t] * SIZE[s.id] * (.6 + .2 * cell.p)));
+      const [b0, b1] = BAND[t];
+      o += `<circle cx="${x}" cy="${y}" r="${k * (b0 + b1) / 2}" fill="none" stroke="${col}" stroke-opacity=".08"/>`;
+      for (let j = 0; j < n; j++) {
+        const ang = rand() * 2 * Math.PI, rr = k * (b0 + (b1 - b0) * rand());
+        const sx = x + Math.cos(ang) * rr, sy = y + Math.sin(ang) * rr, r = k * DOT[t] * (.8 + .4 * rand());
+        const title = pool[j % pool.length], id = POINTS.push({s: s.id, t, title}) - 1;
+        const tw = rand() < .18 ? "tw" : "";
+        stars += isFounder(title) && t !== "second"
+          ? `<rect class="star ${tw}" data-i="${id}" data-s="${s.id}" data-t="${t}" x="${sx - r}" y="${sy - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${sx} ${sy})" fill="${col}" fill-opacity="${1 - i * .2}"/>`
+          : `<circle class="star ${tw}" data-i="${id}" data-s="${s.id}" data-t="${t}" cx="${sx}" cy="${sy}" r="${r}" fill="${t === "second" ? "none" : col}" stroke="${col}" stroke-width="${t === "second" ? 1 : 0}" fill-opacity="${1 - i * .2}"/>`;
+      }
+      GROWN.filter(g => g.s === s.id && g.t === t).forEach((g, j) => {
+        const ang = a + Math.PI * .5 + (j + 1) * 1.1, rr = k * (b0 + b1) / 2;
+        const sx = x + Math.cos(ang) * rr, sy = y + Math.sin(ang) * rr, r = k * DOT[t];
+        const id = POINTS.push({s: s.id, t, title: g.titles[0], met: g.m}) - 1;
+        stars += `<circle cx="${sx}" cy="${sy}" r="${r + 5 * k}" fill="none" stroke="var(--ink)" stroke-opacity=".75" stroke-dasharray="2 2" pointer-events="none"/>`
+          + `<circle class="star grown" data-i="${id}" data-s="${s.id}" data-t="${t}" cx="${sx}" cy="${sy}" r="${r}" fill="${col}" stroke="var(--ink)"/>`;
+      });
+    });
+    const edge = k * BAND.second[1], dy = Math.sin(a) > .3 ? edge + 18 : -edge - 8;
+    o += `<circle cx="${x}" cy="${y}" r="${k * 7}" fill="${col}"/><text x="${x}" y="${y + dy}" text-anchor="middle" fill="${col}" font-size="${S < 440 ? 12 : 14}" font-weight="600" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${s.name}</text>`;
+  });
+  o += stars + `<g id="links"></g><circle cx="${c}" cy="${c}" r="${S < 440 ? 16 : 22}" fill="var(--ink)"/><text x="${c}" y="${c + 5}" text-anchor="middle" fill="var(--bg)" font-size="14" font-weight="600">Me</text>`;
+  svg.innerHTML = o;
+  run();
+}
+// One title per point on hover; never a count.
+svg.addEventListener("mouseover", e => {
+  const el = e.target.closest(".star"); if (!el) return;
+  const P = POINTS[+el.dataset.i], s = SECTORS.find(x => x.id === P.s);
+  tip.innerHTML = `<strong>${esc(P.title)}</strong><em>${esc(s.name)} · ${TIE_TEXT[P.t]}</em>${P.met ? `<p class="met">✦ ${esc(P.met)}</p>` : ""}`;
+  tip.style.display = "block";
+  const b = el.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(b.right + 10, innerWidth - 290)) + "px"; tip.style.top = Math.max(8, b.top - 10) + "px";
+});
+svg.addEventListener("mouseout", e => { if (e.target.closest(".star")) tip.style.display = "none"; });
+function run() {}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>
