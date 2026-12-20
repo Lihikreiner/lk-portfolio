@@ -56,7 +56,7 @@
     const nodes = ALL.map((e, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "bn k-" + e.kind + " t-" + e.track + (e.unsure ? " unsure" : "");
+      b.className = "bn k-" + e.kind + " t-" + e.track + (e.unsure ? " unsure" : "") + (e.course ? " is-course" : "");
       b.style.left = place[i] + "%";
       b.style.top = Y[e.track] + "%";
       b.dataset.i = i;
@@ -92,9 +92,9 @@
       /* Fixed pseudo-random scatter so the picture is the same on every load. */
       let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
       let many = "";
-      for (let k = 0; k < 46; k++) many += '<i style="left:' + (4 + rnd() * 90) + "%;top:" + (8 + rnd() * 80) + "%;--d:" + (4 + rnd() * 9).toFixed(1) + "px;--t:" + (3 + rnd() * 4).toFixed(1) + "s;--w:" + (-rnd() * 5).toFixed(1) + 's"></i>';
-      const few = [[24, 40, 70], [62, 32, 96], [80, 72, 56], [42, 76, 46]].map((c, k) => '<i style="left:' + c[0] + "%;top:" + c[1] + "%;--d:" + c[2] + "px;--t:" + (5 + k) + "s;--w:" + -k + 's"></i>').join("");
-      $("worlds").innerHTML = '<p class="w-lead">' + fmt(W.lead) + '</p><div class="w-pair"><figure class="w many"><div>' + many + "</div><figcaption>" + fmt(W.many) + '</figcaption></figure><span class="w-or">or</span><figure class="w few"><div>' + few + "</div><figcaption>" + fmt(W.few) + '</figcaption></figure></div><p class="w-close">' + fmt(W.close) + " ↓</p>";
+      for (let k = 0; k < 46; k++) many += '<i style="left:' + (4 + rnd() * 90) + "%;top:" + (8 + rnd() * 80) + "%;--d:" + (2 + rnd() * 4.5).toFixed(1) + "px;--t:" + (3 + rnd() * 4).toFixed(1) + "s;--w:" + (-rnd() * 5).toFixed(1) + 's"></i>';
+      const few = [[24, 40, 34], [62, 32, 46], [80, 72, 28], [42, 76, 22]].map((c, k) => '<i style="left:' + c[0] + "%;top:" + c[1] + "%;--d:" + c[2] + "px;--t:" + (5 + k) + "s;--w:" + -k + 's"></i>').join("");
+      $("worlds").innerHTML = '<p class="w-lead">' + fmt(W.lead) + "</p>" + (W.sub ? '<p class="w-sub">' + fmt(W.sub) + "</p>" : "") + (W.bridge ? '<p class="w-bridge">' + fmt(W.bridge) + "</p>" : "") + '<div class="w-pair"><figure class="w many"><div>' + many + "</div><figcaption>" + fmt(W.many) + '</figcaption></figure><span class="w-or">or</span><figure class="w few"><div>' + few + "</div><figcaption>" + fmt(W.few) + '</figcaption></figure></div>' + (W.both ? '<p class="w-both">' + fmt(W.both) + "</p>" : "") + (W.note ? '<p class="w-note">' + fmt(W.note) + "</p>" : "") + '<p class="w-close">' + fmt(W.close) + " ↓</p>";
     }
     const ICON = {
       signal: '<path d="M3 12h2M7 8v8M11 4v16M15 9v6M19 11v2"/><circle cx="11" cy="12" r="10.5" opacity=".25"/>',
@@ -137,7 +137,7 @@
     const slide = (d, n) => d.folder + String(n).padStart(2, "0") + ".jpg" + (d.v ? "?v=" + d.v : "");
 
     box.innerHTML = P.map((p, i) =>
-      '<button type="button" class="hex" data-i="' + i + '" style="--c:' + p.color + '" aria-haspopup="dialog"><span class="hex-in">' + svg(p.icon) + "<b>" + fmt(p.short || p.title) + '</b></span><small class="hex-step"><em>' + (i + 1) + "</em>" + fmt(p.step) + "</small></button>"
+      '<button type="button" class="hex" data-i="' + i + '" style="--c:' + p.color + '" aria-haspopup="dialog"><span class="hex-in">' + svg(p.icon) + "<b>" + fmt(p.short || p.title) + '</b></span></button>'
     ).join("");
 
     /* The network constellation: a small preview on the side (the page drawn at 640px, scaled down);

@@ -3,7 +3,7 @@
   [[double brackets]] = a placeholder still to be filled in.
 */
 window.CONTENT = {
-  /* ---------- 2. My path to investing (oldest first) ----------
+  /* ---------- 2. My journey (oldest first) ----------
      text = what I did: one line, or a list for bullet points. HTML links are fine.
      track is "trunk", "sub" (hangs under the trunk), "edu" or "work". now: true marks the current job and opens first. */
   timeline: [
@@ -52,7 +52,7 @@ window.CONTENT = {
       text: "Ordinary Differential Equations course.",
     },
     {
-      date: "2021", kind: "study", track: "edu", short: "she codes",
+      date: "2021", kind: "study", track: "edu", course: true, short: "she codes",
       role: "Data analysis with Python course",
     },
     {
@@ -69,8 +69,9 @@ window.CONTENT = {
       role: "Data Scientist and Project Lead",
       org: "Balance",
       text: [
-        "Laid the data science foundation at Balance, moving from hard-coded rules to models.",
-        "Built an <b>SMB underwriting model</b>, a <b>bank-transaction classification model</b>, and a <b>connection graph</b> that spots fraud with <b>Neo4j</b> graph algorithms.",
+        "Laid the data science foundation at Balance, moving from hard-coded rules to ML models.",
+        "Conducted financial and business research and analysis to <b>assess risk and make recommendations on credit decisions</b>.",
+        "Developed predictive models and AI-driven solutions, including an <b>SMB underwriting model</b>, a <b>bank-transaction classification model</b>, and a <b>connection graph</b> that spots fraud with <b>Neo4j</b> graph algorithms.",
         "Took AI tools from prototype to daily use across the risk and data team.",
         'My team won the company’s AI hackathon (<a href="https://lnkd.in/p/d4RV-gY5" target="_blank" rel="noopener noreferrer">see the post</a>).',
       ],
@@ -91,7 +92,7 @@ window.CONTENT = {
       ],
     },
     {
-      date: "2026", kind: "study", track: "edu", short: "Sulis VC",
+      date: "2026", kind: "study", track: "edu", course: true, short: "Sulis VC",
       role: "Sulis VC Program",
       org: "By Lina Turkin · Cohort 5",
       text: "Gained exposure to venture capital fundamentals, including startup evaluation, investment decision-making, due diligence, fund management, deal structuring and portfolio value creation.",
@@ -100,36 +101,40 @@ window.CONTENT = {
 
   /* ---------- 3. What I believe about investing ---------- */
   worlds: {
-    lead: "I don't know where AI takes the startup model.",
-    many: "Many small startups?",
-    few: "A few big ones?",
-    close: "Either way, these five things are what I look at.",
+    lead: "AI is changing how startups are built.",
+    sub: "Small teams working with agents can now build what once took a whole company.",
+    bridge: "That could mean",
+    many: "Many lean startups?",
+    few: "A few giants?",
+    both: "Likely both, depending on the market.",
+    note: "Every big shift in technology made the market bigger, not smaller, and created work no one could have imagined. I'm curious to see what people invent this time: new roles, new kinds of companies, new ways of working together, while keeping trust and human connection at the core.",
+    close: "What I look for",
   },
   beliefs: [
     {
       key: "Signal", icon: "signal",
       title: "AI makes building easier, and that creates noise.",
-      text: "I used AI to build this portfolio quickly. That same ease means more demos. When I see one, I ask who needs the product and why they would use it.",
+      text: "I used AI to build this portfolio quickly. That same ease means more demos, so I look for evidence that's harder to fake: repeat usage, willingness to pay, and a clear answer to which budget the product replaces.",
     },
     {
-      key: "People", icon: "people",
-      title: "I pay attention to how founders work with people.",
-      text: "I look for how they listen to customers, earn trust, and respond when someone challenges their assumptions.",
+      key: "Trust", icon: "people",
+      title: "I pay attention to how founders build trust.",
+      text: "I look at how they earn credibility with customers, how closely they listen, and how they respond when their assumptions are challenged.",
     },
     {
       key: "Adaptability", icon: "adapt",
       title: "I value adaptability.",
-      text: "I believe startups are here to stay, even as the way they're built and run changes. I want to understand when a founder has changed their mind and what they learned.",
+      text: "Strong founders keep a clear vision but change course when the evidence says so, keeping up with both the technology and what the market needs.",
     },
     {
       key: "Founders", icon: "founder",
-      title: "I see potential in first-time and repeat founders.",
-      text: "I care about how they came to know the problem, especially when they've experienced it firsthand or worked closely with people who have.",
+      title: "I look for founder–problem fit.",
+      text: "First-time or repeat, I care how they came to the problem: they lived it, or worked closely with people who did. In specialised markets, the strongest teams combine deep technical skill with real experience in the industry.",
     },
     {
-      key: "Network", icon: "network",
-      title: "Early on, network and go-to-market can matter more than a product moat.",
-      text: "In traditional or specialised markets, trusted relationships can open the door to the first buyers. I look for a credible plan to win the next customers beyond that network.",
+      key: "Access", icon: "network",
+      title: "Early on, access to the market can matter more than a product moat.",
+      text: "Go-to-market matters as much as the product, and trusted relationships can secure the first customers. I look for a credible path beyond that network, where early access grows into owned data and a lasting advantage.",
     },
   ],
 
@@ -154,7 +159,7 @@ window.CONTENT = {
       deck: { folder: "assets/decks/mapping/", count: 7 },
     },
     {
-      id: "thesis", step: "Where I'd invest", title: "Investment thesis", short: "Thesis", icon: "thesis", color: "#E9C75A",
+      id: "thesis", hide: true, /* not ready yet: remove hide to bring it back */ step: "Where I'd invest", title: "Investment thesis", short: "Thesis", icon: "thesis", color: "#E9C75A",
       line: "[[The market]], and why I think now is the time to invest in it.",
       story: {
         why: "[[Why this market: the problem I keep seeing.]]",
