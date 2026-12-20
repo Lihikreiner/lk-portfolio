@@ -159,6 +159,17 @@ window.CONTENT = {
       deck: { folder: "assets/decks/mapping/", count: 7 },
     },
     {
+      id: "research", step: "A market in depth", title: "Market research", short: "Market research", icon: "research", color: "#E9C75A",
+      line: "Agentic commerce: what happens when the buyer is an AI agent, and where the next opportunity is.",
+      sections: [
+        { label: "The brief", text: "As part of the SULIS VC Program, we were asked to pick one market and understand it in depth: once through the eyes of a fund investing in it, and once as a founder starting a company in it. No solutions, only problems, trends and the money already in it, in a short deck with a source for every number." },
+        { label: "Why agentic commerce", text: "This is where the world is heading. The market signals all point here: Visa, Mastercard, Google and OpenAI are building rails for agents, and regulators are starting to write the rules. There are still open questions and a real trust problem, and that’s exactly what makes it interesting to me." },
+        { label: "The process", text: "Problem mapping → the trends behind this moment → startups and repeat investors → the investor’s view. Along the way I kept sharpening the framing until the story held up." },
+        { label: "The focus", text: "AI agents already search for shoppers, but only 9% of people have bought through one. The gap is trust: who the agent is, what the person approved, and who pays when it goes wrong. My pick: the liability layer for agent purchases, the one problem with no rule and no funded startup yet." },
+      ],
+      deck: { folder: "assets/decks/research/", count: 7 },
+    },
+    {
       id: "thesis", hide: true, /* not ready yet: remove hide to bring it back */ step: "Where I'd invest", title: "Investment thesis", short: "Thesis", icon: "thesis", color: "#E9C75A",
       line: "[[The market]], and why I think now is the time to invest in it.",
       story: {
